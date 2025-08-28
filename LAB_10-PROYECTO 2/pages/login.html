@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Iniciar Sesión - UC</title>
+    <link rel="stylesheet" href="../css/estilos.css" />
+</head>
+<body class="fondo-login">
+    <main class="contenedor-login">
+        <header>
+            <img src="../images/logo.jpg" alt="Logo UC" class="logo-login" />
+            <h1>Universidad Central</h1>
+            <p>Por favor, ingrese sus credenciales.</p>
+        </header>
+        <form action="inicio.html" method="get" class="formulario-login">
+    <label>
+      Correo institucional:
+      <input type="email" name="correo" placeholder="ejemplo@uc.ac.cr" required />
+    </label>
+
+    <label>
+      Contraseña:
+      <input type="password" name="password" placeholder="••••••••" required minlength="6" />
+    </label>
+
+    <button type="submit">Entrar</button>
+  </form>
+</body>
+</html>

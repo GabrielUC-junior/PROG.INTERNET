@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Lista de Estudiantes</title>
+    <link rel="stylesheet" href="../css/estilos.css">
+</head>
+<body>
+
+<nav class="menu-principal">
+  <div class="contenedor-menu">
+    <div class="logo">
+      <img src="../images/logo.jpg" alt="Logo Universidad Central" />
+    </div>
+    <ul class="menu-links">
+        <li><a href="inicio.html">Inicio</a></li>
+              <li><a href="estudiantes.php">Estudiantes</a></li>
+                <li><a href="cursos.php">Cursos</a></li>
+                <li><a href="profesores.php">Profesores</a></li>
+
+    </ul>
+  </div>
+</nav>
+
+<main class="contenedor">
+    <h1>Registro de Estudiantes</h1>
+
+    <?php
+    if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['nombre'])) {
+        $nombre = htmlspecialchars($_POST["nombre"]);
+        $correo = htmlspecialchars($_POST["correo"]);
+        $telefono = htmlspecialchars($_POST["telefono"]);
+        $linea = "$nombre|$correo|$telefono\n";
+        file_put_contents("../data/estudiantes.txt", $linea, FILE_APPEND);
+    }
+    ?>
+
+    <form method="post" class="formulario">
+        <label>Nombre: <input type="text" name="nombre" required></label>
+        <label>Correo: <input type="email" name="correo" required></label>
+        <label>Teléfono: <input type="tel" name="telefono" required placeholder="0000-0000" pattern="[0-9]{4}-[0-9]{4}"></label>
+        <button type="submit">Registrar</button>
+    </form>
+
+    <h2>Estudiantes Registrados</h2>
+    <table>
+        <tr><th>Nombre</th><th>Correo</th><th>Teléfono</th></tr>
+        <?php
+        $archivo = '../data/estudiantes.txt';
+        if (file_exists($archivo)) {
+            $lineas = file($archivo, FILE_IGNORE_NEW_LINES);
+            foreach ($lineas as $linea) {
+                list($nombre, $correo, $telefono) = explode('|', $linea);
+                echo "<tr><td>$nombre</td><td>$correo</td><td>$telefono</td></tr>";
+            }
+        }
+        ?>
+    </table>
+</main>
+</body>
+</html>
+
+<footer>
+  <p>&copy; 2025 Universidad Central. Todos los derechos reservados.</p>
+  <p>Correo: <a href="mailto:info@uc.ac.cr">info@uc.ac.cr</a></p>
+</footer>
+
+</body>
+</html>

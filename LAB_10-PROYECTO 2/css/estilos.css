@@ -1,0 +1,279 @@
+/* --- CUERPO DE LA PAGINA --- */
+html, body {
+  height: 100%;
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background-color: rgb(220, 220, 220);
+  display: flex;
+  flex-direction: column;
+}
+
+.lista-estilo-tabla {
+  margin: 50px auto;
+
+}
+/*-------------------------------------------------------------------*/
+/*MENU PRINCIPAL*/
+.menu-principal {
+  background-color: #06416b;
+  padding: 30px 0;
+  box-shadow: inset 0px -20px 10px rgba(0, 0, 0, 0.295);
+}
+
+.contenedor-menu {
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+  max-width: 1200px;
+  margin: 0% auto;
+  width: 100%;
+  padding: 0 20px;
+}
+
+.logo img {
+  height: 100px;
+  border-radius: 10PX;
+}
+/*-------------------------------------------------------------------*/
+/*LINKS DEL MENU PRINCIPAL*/
+.menu-links {
+  list-style: none;
+  display: flex;
+  gap: 25px;
+  margin: 0;
+  padding: 0;
+}
+
+.menu-links li a {
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+  padding: 8px 12px;
+  transition: all 0.1s ease;
+}
+
+.menu-links li a:hover {
+  background-color: #01243d;
+  color: #f66661;
+  border-radius: 5px;
+  transform: scale(1.05);
+}
+/*---------------------------------------------------------------------*/
+/*IMAGEN CENTRAL*/
+.contenido-central {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 50px 0;
+  flex-grow: 1;
+}
+
+.contenido-central img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 20px;
+  box-shadow: 0 0 30px rgb(114, 114, 114);
+}
+/*----------------------------------------------------------------------*/
+/*PIE DE LA PAGINA*/
+footer {
+  background-color: #06416b;
+  color: white;
+  text-align: center;
+  padding: 15px;
+  box-shadow: inset 0px 20px 10px rgba(0, 0, 0, 0.295);
+}
+
+footer a {
+  color: #ffffff;
+  transition: color 0.1s ease;
+}
+
+footer a:hover {
+  color: #f66661;
+  text-decoration: underline;
+}
+
+
+/*-----------------------------------------------------------------------*/
+/*ADAPTACIÓN MENU A CELULARES PAGINA INICIO*/
+@media (max-width: 640px) {
+  .contenedor-menu {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .menu-links {
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    margin-top: 10px;
+  }
+
+  .contenido-central {
+    flex-direction: column;
+    padding: 10px;
+  }
+  
+}
+/*-------------------------*/
+/* FORMULARIO DE REGISTRO */
+.formulario {
+  max-width: 600px;
+  margin: 20px auto;
+  padding: 20px;
+  background-color: #ffffff;
+  border-radius: 10px;
+  box-shadow: 0 0 15px rgba(0,0,0,0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.formulario label {
+  display: flex;
+  flex-direction: column;
+  font-weight: bold;
+  color: #01243d;
+}
+
+.formulario input {
+  padding: 10px;
+  margin-top: 5px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 1em;
+}
+
+.formulario button {
+  background-color: #06416b;
+  color: white;
+  padding: 10px;
+  font-size: 1em;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.formulario button:hover {
+  background-color: #f66661;
+  color: #01243d;
+}
+
+/*-------------------------*/
+/* TABLA DE DATOS REGISTRADOS */
+table {
+  width: 90%;
+  margin: 30px auto;
+  border-collapse: collapse;
+  background-color: #fff;
+  box-shadow: 0 0 12px rgba(0,0,0,0.1);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+table th, table td {
+  padding: 12px 16px;
+  text-align: left;
+  border-bottom: 1px solid #ccc;
+}
+
+table th {
+  background-color: #06416b;
+  color: white;
+  font-weight: bold;
+}
+
+table tr:hover {
+  background-color: #f66661;
+  color: white;
+  transition: 0.2s;
+}
+
+/*-------------------------*/
+/* TÍTULOS DE SECCIÓN */
+main h1, main h2 {
+  text-align: center;
+  color: #06416b;
+  margin-top: 30px;
+  margin-bottom: 15px;
+}
+
+/* -------------------------- */
+/* ESTILOS PARA LOGIN.HTML */
+/* -------------------------- */
+
+.fondo-login {
+  height: 100vh;
+  margin: 0;
+  background: linear-gradient(to bottom right, #07548b, #01243d);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.contenedor-login {
+  background-color: #ffffff;
+  padding: 30px 40px;
+  border-radius: 15px;
+  box-shadow: 0 0 25px rgba(0, 0, 0, 0.3);
+  width: 100%;
+  max-width: 400px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.contenedor-login header {
+  text-align: center;
+}
+
+.contenedor-login h1 {
+  color: #06416b;
+  margin-bottom: 5px;
+}
+
+.contenedor-login p {
+  color: #01243d;
+  margin-top: 0;
+  font-size: 0.95em;
+}
+
+.contenedor-login .logo-login {
+  width: 80px;
+  height: 80px;
+  border-radius: 10px;
+  margin-bottom: 10px;
+}
+
+.contenedor-login label {
+  color: #01243d;
+  font-weight: bold;
+  display: flex;
+  flex-direction: column;
+}
+
+.contenedor-login input {
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 1em;
+  margin-top: 5px;
+}
+
+.contenedor-login button {
+  background-color: #06416b;
+  color: rgb(255, 255, 255);
+  padding: 12px;
+  font-size: 1em;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.contenedor-login button:hover {
+  background-color: #f66661;
+  color: #01243d;
+}
