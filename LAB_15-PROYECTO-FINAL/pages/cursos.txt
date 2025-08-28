@@ -1,0 +1,62 @@
+<?php
+require '../config.php';
+include 'header.php';
+
+// Manejar orden por ID
+$orden = isset($_GET['orden']) && $_GET['orden'] == 'DESC' ? 'DESC' : 'ASC';
+
+// Obtener filtro de búsqueda por nombre del curso
+$busquedaCurso = isset($_GET['nombre']) ? trim($_GET['nombre']) : '';
+
+// Consulta preparada
+$sql = "SELECT id, nombre, codigo, creditos FROM cursos
+        WHERE nombre LIKE :nombre
+        ORDER BY id $orden";
+
+$stmt = $pdo->prepare($sql);
+$stmt->execute([
+    ':nombre' => "%$busquedaCurso%"
+]);
+$cursos = $stmt->fetchAll();
+?>
+
+<main>
+  <h1>Lista de Cursos</h1>
+
+  <form method="get" style="margin-bottom:15px;">
+    <input type="hidden" name="orden" value="<?= htmlspecialchars($orden) ?>">
+    <table class="tabla-lista">
+      <thead>
+        <tr>
+          <th>
+            <span>ID</span>
+            <a href="?orden=ASC&nombre=<?= urlencode($busquedaCurso) ?>">▲</a>
+            <a href="?orden=DESC&nombre=<?= urlencode($busquedaCurso) ?>">▼</a>
+          </th>
+          <th style="white-space: nowrap;">
+            <span>Curso:</span>
+            <input type="text" name="nombre" value="<?= htmlspecialchars($busquedaCurso) ?>" placeholder="Buscar..." style="display:inline-block; margin-left:5px; width:150px;">
+          </th>
+          <th>Código</th>
+          <th style="text-align:left;">Créditos<button type="submit" style="margin-left:10px;">Filtrar</button>
+        </tr>
+      </thead>
+      <tbody>
+        <?php foreach ($cursos as $curso): ?>
+        <tr>
+          <td><?= htmlspecialchars($curso['id']) ?></td>
+          <td><?= htmlspecialchars($curso['nombre']) ?></td>
+          <td><?= htmlspecialchars($curso['codigo']) ?></td>
+          <td><?= htmlspecialchars($curso['creditos']) ?></td>
+        </tr>
+        <?php endforeach; ?>
+      </tbody>
+    </table>
+  </form>
+</main>
+
+<?php include 'footer.php'; ?>
+
+
+
+

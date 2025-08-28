@@ -1,0 +1,729 @@
+/* ===============================
+   GENERAL
+=============================== */
+html, body {
+  height: 100%;
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background-color: rgb(220, 220, 220);
+  /* --- Nuevo: usar flex para hacer footer sticky --- */
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh; /* ocupa todo el alto de la ventana */
+
+}
+
+h1, h2, h3 {
+  color: #06416b;
+}
+
+main {
+  flex: 1; /* hace que el main ocupe todo el espacio disponible */
+}
+
+
+/* ===============================
+   MENU PRINCIPAL
+=============================== */
+.menu-principal {
+  background-color: #06416b;
+  padding: 30px 0;
+  box-shadow: inset 0px -20px 10px rgba(0,0,0,0.3);
+}
+
+.contenedor-menu {
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+  padding: 0 20px;
+}
+
+.logo img {
+  height: 100px;
+  border-radius: 10px;
+}
+
+.menu-links {
+  list-style: none;
+  display: flex;
+  gap: 25px;
+  margin: 0;
+  padding: 0;
+}
+
+.menu-links li a {
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+  padding: 8px 12px;
+  transition: all 0.1s ease;
+}
+
+.menu-links li a:hover {
+  background-color: #01243d;
+  color: #f66661;
+  border-radius: 5px;
+  transform: scale(1.05);
+}
+
+.menu-links li:last-child a {
+    color: #f77874;
+    font-weight: bold;
+}
+
+.menu-links li:last-child a:hover {
+    color: rgb(255, 0, 0);
+}
+
+/* ===============================
+   CONTENIDO CENTRAL / IMÁGENES
+=============================== */
+.contenido-central {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 30px 0;
+  flex-grow: 1;
+}
+
+.contenido-central img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 20px;
+  box-shadow: 0 0 30px rgb(114,114,114);
+}
+
+/* ===============================
+   FOOTER
+=============================== */
+footer {
+  background-color: #06416b;
+  color: white;
+  text-align: center;
+  padding: 15px;
+  box-shadow: inset 0px 20px 10px rgba(0, 0, 0, 0.295);
+}
+
+footer a {
+  color: #ffffff;
+  transition: color 0.1s ease;
+}
+
+footer a:hover {
+  color: #f66661;
+  text-decoration: underline;
+}
+
+/* ===============================
+   TABLAS / LISTAS GENERALES
+=============================== */
+.lista-estilo-tabla, .lista-estilo-tabla-alumnos {
+  margin: 30px auto;
+  max-width: 1200px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.lista-estilo-tabla h1,
+.lista-estilo-tabla-alumnos h1 {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+/* ===============================
+   ESTUDIANTES
+=============================== */
+.lista-de-estudiantes {
+  padding: 20px;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.estudiante {
+  background-color: #f4f4f4;
+  border: 1px solid #01243d;
+  padding: 20px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+  margin-bottom: 10px;
+  transition: all 0.2s ease;
+}
+
+.estudiante:hover {
+  background-color: #f66661;
+  color: white;
+}
+
+/* ===============================
+   PROFESORES
+=============================== */
+.tabla-profesores {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.fila-profesor, .fila-profesor-expandible {
+  display: flex;
+  align-items: center;
+  background-color: #ffffff;
+  border-radius: 8px;
+  padding: 12px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.08);
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.fila-profesor:hover, .fila-profesor-expandible:hover {
+  background-color: #f66661;
+}
+
+.iniciales {
+  width: 40px;
+  height: 40px;
+  background-color: #06416b;
+  color: white;
+  font-weight: bold;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 15px;
+  flex-shrink: 0;
+}
+
+.nombre {
+  font-weight: bold;
+  margin: 0;
+  color: #01243d;
+}
+
+.rol {
+  font-size: 14px;
+  color: #01243d;
+  margin: 2px 0 0 0;
+}
+
+/* PROFESORES EXPANDIBLES */
+.fila-profesor-expandible input[type="checkbox"] {
+  display: none;
+}
+
+.encabezado-profesor {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  padding: 12px;
+  transition: background-color 0.1s ease;
+}
+
+.informacion-del-profesor {
+  max-height: 0;
+  overflow: hidden;
+  padding: 0 15px;
+  transition: all 0.3s ease;
+  background-color: #f3faff;
+  color: #01243d;
+  font-size: 14px;
+}
+
+.fila-profesor-expandible input:checked + label + .informacion-del-profesor {
+  max-height: 200px;
+  padding: 10px 15px 15px 15px;
+}
+
+/* ===============================
+   CURSOS
+=============================== */
+.lista-estilo-tabla.cursos .tabla-profesores {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.lista-estilo-tabla.cursos .fila-profesor-expandible {
+  width: 300px;
+  height: auto;
+  text-align: center;
+  padding: 20px;
+  justify-content: center;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 0 12px rgba(0,0,0,0.1);
+  transition: transform 0.2s ease;
+}
+
+.lista-estilo-tabla.cursos .fila-profesor-expandible:hover {
+  transform: scale(1.03);
+}
+
+.icono-curso {
+  width: 80px;
+  height: 80px;
+  object-fit: cover;
+  border-radius: 10px;
+  margin-bottom: 10px;
+  box-shadow: 0 0 8px rgba(0,0,0,0.2);
+}
+
+
+
+/* ===============================
+   RESPONSIV
+=============================== */
+@media (max-width: 640px) {
+  .contenedor-menu {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .menu-links {
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    margin-top: 10px;
+  }
+
+  .contenido-central {
+    flex-direction: column;
+    padding: 10px;
+  }
+
+  .lista-estilo-tabla, .lista-estilo-tabla-alumnos {
+    margin: 20px 10px;
+  }
+
+  .fila-profesor-expandible, .fila-profesor {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .formulario-registro, .formulario-login {
+    width: 90%;
+  }
+}
+
+/* ===============================
+   LOGIN
+=============================== */
+
+.login-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh; /* ocupa toda la altura */
+  background: linear-gradient(135deg, #01243d, #50a7ff);
+  background-size: 400% 400%;
+  animation: gradientBG 15s ease infinite;
+  color: white;
+  text-align: center;
+  padding: 20px;
+}
+
+@keyframes gradientBG {
+  0% {background-position: 0% 50%;}
+  50% {background-position: 100% 50%;}
+  100% {background-position: 0% 50%;}
+}
+
+.login-container header img.logo-login {
+  height: 100px;
+  border-radius: 10px;
+  margin-bottom: 15px;
+  box-shadow: 0 0 15px rgba(0,0,0,0.3);
+}
+
+.login-container header h1 {
+  font-size: 2rem;
+  margin: 10px 0 5px 0;
+}
+
+.login-container header p {
+  font-size: 1rem;
+  margin-bottom: 20px;
+  color: #e0e0e0;
+}
+
+.formulario-login {
+  background-color: rgba(255, 255, 255, 0.95);
+  color: #ffffff;
+  padding: 25px 30px;
+  border-radius: 15px;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+  width: 100%;
+  max-width: 400px;
+}
+
+.formulario-login label {
+  color: #01243d;
+  font-weight: bold;
+}
+
+.formulario-login input {
+  width: 100%;        /* ocupa todo el ancho del formulario */
+  max-width: 100%;
+  padding: 15px;      /* más alto, cómodo de escribir */
+  font-size: 1.1rem;  /* letra más grande */
+  margin-top: 5px;
+  margin-bottom: 15px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  box-sizing: border-box; /* asegura que padding no aumente ancho */
+}
+
+.formulario-login button {
+  padding: 15px; /* más alto */
+  font-size: 1.2rem; /* letra más grande */
+  border-radius: 12px;
+  width: 20%; /* que ocupe todo el ancho disponible */
+  max-width: 20%;
+}
+
+
+/* ===============================
+   TABLAS,ALUMNOS,PROFESORES,CURSOS
+=============================== */
+
+.tabla-lista {
+  width: 100%;
+  max-width: 1800px; /* Ajusta el ancho máximo que deseas */
+  margin: 10px auto 30px auto; /* Centra la tabla */
+  border-collapse: collapse;
+  background: #fff;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.tabla-lista th, .tabla-lista td {
+  border: 1px solid #ddd;
+  padding: 10px;
+  text-align: left;
+}
+
+.tabla-lista th {
+  background: #06416b;
+  color: white;
+  font-weight: bold;
+}
+
+.tabla-lista tr:nth-child(even) {
+  background: #f9f9f9;
+}
+
+form label {
+  font-weight: bold;
+  margin-right: 10px;
+}
+
+h1 {
+  text-align: center;
+  margin-bottom: 15px;
+}
+
+form {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+/* ===============================
+   MEJORAS ADICIONALES
+=============================== */
+
+/* ===============================
+   ESTILO PARA SELECTOR DE TIPO DE REGISTRO
+=============================== */
+
+.selector-registro label {
+  font-size: 18px;
+  font-weight: bold;
+  color: #06416b;
+  margin-bottom: 12px;
+  text-align: center;
+}
+
+.selector-registro select {
+  width: 100%;
+  padding: 12px;
+  font-size: 16px;
+  border: 2px solid #06416b;
+  border-radius: 8px;
+  background-color: #f8f9fa;
+  color: #333;
+  cursor: pointer;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.selector-registro select:hover {
+  box-shadow: 0 0 8px rgba(0, 0, 0, 0.4);
+}
+
+.selector-registro option {
+  font-size: 16px;
+}
+
+/* Responsive */
+@media (max-width: 500px) {
+  .selector-registro {
+    width: 90%;
+    padding: 15px;
+  }
+}
+
+.selector-registro {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  max-width: 500px;
+  margin: 0 auto 30px auto;
+  background-color: #fff;
+  padding: 20px 25px;
+  border-radius: 12px;
+  box-shadow: 0 4 12px rgba(0,0,0,0.1);
+}
+
+/* ===============================
+   FORMULARIOS
+=============================== */
+.registro-container h3 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #06416b; /* opcional, para que combine con otros títulos */
+}
+
+.formulario-registro input,
+.formulario-registro select,
+.formulario-login input {
+    width: 100%; 
+    box-sizing: border-box; 
+}
+
+.formulario-registro, .formulario-login {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  max-width: 500px;
+  margin: 0 auto 30px auto;
+  background-color: #fff;
+  padding: 20px 25px;
+  border-radius: 12px;
+  box-shadow: 0 4 12px rgba(0,0,0,0.1);
+  
+}
+
+.formulario-registro label, .formulario-login label {
+  display: flex;
+  flex-direction: column;
+  font-weight: bold;
+  color: #01243d;
+}
+
+.formulario-registro input, .formulario-login input,
+.formulario-registro button, .formulario-login button {
+  padding: 10px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+
+.formulario-registro button, .formulario-login button {
+  background-color: #06416b;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.formulario-registro button:hover, .formulario-login button:hover {
+  background-color: #f66661;
+  border: none;
+}
+
+/* ===============================
+   BOTONES FILTRAR TABLAS
+=============================== */
+.btn-filtrar {
+    background-color: #06416b;
+    color: white;
+    font-weight: bold;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-filtrar:hover {
+    background-color: #f66661;
+    transform: scale(1.05);
+}
+
+.input-filtro {
+    padding: 5px 8px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    width: 150px;
+}
+
+/* ===============================
+   BOTONES GENERALES
+=============================== */
+button, input[type="submit"], input[type="button"] {
+  background-color: #06416b; /* Azul oscuro */
+  color: white;
+  font-weight: bold;
+  border: none;
+  border-radius: 6px; /* Bordes redondeados */
+  padding: 8px 16px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-family: Arial, sans-serif;
+  text-align: center;
+}
+
+/* Hover: cambia a naranja */
+button:hover, input[type="submit"]:hover, input[type="button"]:hover {
+  background-color: #f66661;
+  transform: scale(1.05);
+}
+
+/* Ajustes para botones dentro de formularios en línea */
+form button, form input[type="submit"] {
+  margin-left: 10px; /* separa del campo anterior */
+}
+
+/* Opcional: botones pequeños dentro de tablas */
+.tabla-lista button {
+  padding: 5px 12px;
+  font-size: 0.9rem;
+}
+/* Botones estilo general */
+button, .btn {
+  background-color: #ffffff;
+  color: #06416b;
+  font-weight: bold;
+  border: none;
+  border-radius: 6px;
+  padding: 8px 16px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-decoration: none; /* para enlaces */
+  display: inline-block;
+  text-align: center;
+}
+
+button:hover, .btn:hover {
+  background-color: #f66661;
+  color: #ffffff;
+  transform: scale(1.05);
+}
+
+.btn.cancelar {
+  background-color: #06416b;
+  color: #ffffff;
+  border: none;           /* quitar borde */
+  padding: 10px;          /* igual que el botón del formulario */
+  border-radius: 6px;     /* igual */
+  display: inline-block;  /* asegura que respete padding */
+  text-align: center;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-decoration: none;  /* quitar subrayado */
+}
+
+.btn.cancelar:hover {
+  background-color: #f66661;
+  color: white;
+  transform: scale(1.05);
+}
+
+/* ===============================
+   REGISTRO USUARIO
+=============================== */
+.registro-usuario-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh; 
+    background: linear-gradient(135deg, #01243d, #50a7ff);
+    background-size: 400% 400%;
+    animation: gradientBG 15s ease infinite;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+.logo-registro {
+    height: 100px;
+    border-radius: 10px;
+    margin-bottom: 15px;
+    box-shadow: 0 0 15px rgba(0,0,0,0.3);
+}
+
+.formulario-registro-usuario {
+    background-color: rgba(255, 255, 255, 0.95);
+    padding: 25px 30px;
+    border-radius: 15px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+    width: 100%;
+    max-width: 400px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.formulario-registro-usuario label {
+    color: #01243d;
+    font-weight: bold;
+    text-align: left;
+}
+
+.formulario-registro-usuario input {
+    width: 100%;
+    padding: 15px;
+    font-size: 1.1rem;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    box-sizing: border-box;
+}
+
+.formulario-registro-usuario button {
+    padding: 15px;
+    font-size: 1.2rem;
+    border-radius: 12px;
+    width: 100%;
+    background-color: #06416b;
+    color: white;
+    font-weight: bold;
+    border: none;
+    cursor: pointer;
+}
+
+.formulario-registro-usuario button:hover {
+    background-color: #f66661;
+    transform: scale(1.05);
+}
+
+/* Mensaje de éxito */
+.mensaje-exito {
+    color: #06416b;      /* Azul oscuro */
+    font-weight: bold;    /* Opcional: que resalte */
+    margin-top: 10px;     /* Separación del botón */
+    text-align: center;   /* Centrar el mensaje */
+}
+/* Mensaje de error */
+.mensaje-error {
+    color: #dc3545;      /* Rojo brillante */
+    font-weight: bold;    /* Opcional: que resalte */
+    margin-top: 10px;     /* Separación del botón */
+    text-align: center;   /* Centrar el mensaje */
+}
+

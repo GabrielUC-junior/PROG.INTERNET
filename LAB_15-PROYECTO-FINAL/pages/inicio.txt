@@ -1,0 +1,7 @@
+<?php include 'header.php'; ?>
+
+<main class="contenido-central">
+  <img src="../images/imagen_inicio.jpg" alt="Imagen de portada">
+</main>
+
+<?php include 'footer.php'; ?>

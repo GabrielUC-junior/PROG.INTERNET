@@ -1,0 +1,89 @@
+<?php
+session_start();
+require '../config.php'; // conexión PDO
+$error = '';
+$exito = '';
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $nombre = $_POST['nombre'] ?? '';
+    $correo = $_POST['correo'] ?? '';
+    $password = $_POST['password'] ?? '';
+    $telefono = $_POST['telefono'] ?? ''; 
+
+    if ($nombre && $correo && $password && $telefono) {
+        // Verificar si el correo ya existe
+        $stmt = $pdo->prepare("SELECT id FROM usuarios WHERE correo = :correo");
+        $stmt->execute(['correo' => $correo]);
+        if ($stmt->fetch()) {
+            $error = "Este correo ya está registrado.";
+        } else {
+            // Insertar en tabla usuarios
+            $hash = password_hash($password, PASSWORD_DEFAULT);
+            $stmt = $pdo->prepare("INSERT INTO usuarios (correo, password, nombre, rol) VALUES (:correo, :password, :nombre, 'estudiante')");
+            $stmt->execute([
+                'correo' => $correo,
+                'password' => $hash,
+                'nombre' => $nombre
+            ]);
+
+            // Insertar en tabla estudiantes
+            $stmt = $pdo->prepare("INSERT INTO estudiantes (nombre, correo, telefono) VALUES (:nombre, :correo, :telefono)");
+            $stmt->execute([
+                'nombre' => $nombre,
+                'correo' => $correo,
+                'telefono' => $telefono
+            ]);
+
+            $exito = "Registro exitoso. Ya puedes <a href='login.php'>iniciar sesión</a>.";
+        }
+    } else {
+        $error = "Por favor complete todos los campos.";
+    }
+}
+?>
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro Usuario - Universidad Central</title>
+    <link rel="stylesheet" href="../css/estilos.css">
+</head>
+<body>
+<main class="registro-usuario-container">
+    <header>
+        <img src="../images/logo.jpg" alt="Logo UC" class="logo-registro" />
+        <h1>Universidad Central</h1>
+        <p>"Estudiantes de nuevo ingreso"</p>
+    </header>
+
+    <form action="registro_usuario.php" method="post" class="formulario-registro-usuario">
+        <label>Nombre:</label>
+        <input type="text" name="nombre" required>
+
+        <label>Correo:</label>
+        <input type="email" name="correo" required>
+
+        <label>Contraseña:</label>
+        <input type="password" name="password" required minlength="6">
+
+        <label>Teléfono:</label>
+        <input type="text" name="telefono" required>
+
+        <input type="hidden" name="rol" value="estudiante">
+
+        <button type="submit">Crear cuenta</button>
+
+        <!-- Mensajes justo debajo del botón -->
+        <?php if ($error): ?>
+            <p class="mensaje-error"><?= htmlspecialchars($error) ?></p>
+        <?php endif; ?>
+
+        <?php if ($exito): ?>
+            <p class="mensaje-exito"><?= $exito ?></p>
+        <?php endif; ?>
+    </form>
+</main>
+</body>
+</html>

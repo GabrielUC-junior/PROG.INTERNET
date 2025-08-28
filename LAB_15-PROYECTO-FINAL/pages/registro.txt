@@ -1,0 +1,255 @@
+<?php
+require '../config.php';
+include 'header.php';
+
+// Solo admins
+if (!isset($_SESSION['usuario']) || $_SESSION['usuario']['rol'] != 'admin') {
+    header("Location: login.php");
+    exit;
+}
+
+// Determinar tipo de registro
+$tipo = $_GET['tipo'] ?? $_POST['tipo'] ?? '';
+
+// ====================
+// PROCESAR ELIMINAR
+// ====================
+if (isset($_GET['accion']) && $_GET['accion'] == 'eliminar' && isset($_GET['id'])) {
+    $id = intval($_GET['id']);
+    $tablasPermitidas = ['estudiantes', 'profesores', 'cursos'];
+    if (in_array($tipo, $tablasPermitidas)) {
+        if ($tipo == 'estudiantes') {
+            // Primero obtenemos el correo del estudiante
+            $stmt = $pdo->prepare("SELECT correo FROM estudiantes WHERE id = ?");
+            $stmt->execute([$id]);
+            $fila = $stmt->fetch();
+            if ($fila) {
+                $correo = $fila['correo'];
+                $stmt = $pdo->prepare("DELETE FROM estudiantes WHERE id = ?");
+                $stmt->execute([$id]);
+                $stmt = $pdo->prepare("DELETE FROM usuarios WHERE correo = ?");
+                $stmt->execute([$correo]);
+            }
+        } else {
+            // Profesores o cursos: eliminar normal
+            $stmt = $pdo->prepare("DELETE FROM $tipo WHERE id = :id");
+            $stmt->execute(['id' => $id]);
+        }
+        echo "<p class='mensaje-exito'>Registro eliminado en <strong>$tipo</strong></p>";
+    }
+    echo "<meta http-equiv='refresh' content='1;url=registro.php?tipo=$tipo'>";
+    exit;
+}
+
+// ====================
+// PROCESAR AGREGAR / EDITAR
+// ====================
+if ($_SERVER["REQUEST_METHOD"] === "POST") {
+    if ($tipo == 'estudiantes') {
+        if (!empty($_POST['id'])) {
+            $stmt = $pdo->prepare("UPDATE estudiantes SET nombre=?, correo=?, telefono=? WHERE id=?");
+            $stmt->execute([$_POST['nombre'], $_POST['correo'], $_POST['telefono'], $_POST['id']]);
+        } else {
+            $stmt = $pdo->prepare("INSERT INTO estudiantes (nombre, correo, telefono) VALUES (?, ?, ?)");
+            $stmt->execute([$_POST['nombre'], $_POST['correo'], $_POST['telefono']]);
+        }
+    } elseif ($tipo == 'profesores') {
+        if (!empty($_POST['id'])) {
+            $stmt = $pdo->prepare("UPDATE profesores SET nombre=?, especialidad=?, correo=? WHERE id=?");
+            $stmt->execute([$_POST['nombre'], $_POST['especialidad'], $_POST['correo'], $_POST['id']]);
+        } else {
+            $stmt = $pdo->prepare("INSERT INTO profesores (nombre, especialidad, correo) VALUES (?, ?, ?)");
+            $stmt->execute([$_POST['nombre'], $_POST['especialidad'], $_POST['correo']]);
+        }
+    } elseif ($tipo == 'cursos') {
+        if (!empty($_POST['id'])) {
+            $stmt = $pdo->prepare("UPDATE cursos SET nombre=?, codigo=?, creditos=? WHERE id=?");
+            $stmt->execute([$_POST['nombre'], $_POST['codigo'], $_POST['creditos'], $_POST['id']]);
+        } else {
+            $stmt = $pdo->prepare("INSERT INTO cursos (nombre, codigo, creditos) VALUES (?, ?, ?)");
+            $stmt->execute([$_POST['nombre'], $_POST['codigo'], $_POST['creditos']]);
+        }
+        echo "<p class='mensaje-exito'>Registro actualizado en <strong>$tipo</strong></p>";
+    }
+
+    echo "<meta http-equiv='refresh' content='1;url=registro.php?tipo=$tipo'>";
+    exit;
+}
+
+// ====================
+// OBTENER DATOS
+// ====================
+$editarFila = null;
+if (isset($_GET['accion']) && $_GET['accion'] == 'editar' && isset($_GET['id'])) {
+    $id = intval($_GET['id']);
+    $stmt = $pdo->prepare("SELECT * FROM $tipo WHERE id = ?");
+    $stmt->execute([$id]);
+    $editarFila = $stmt->fetch();
+}
+?>
+
+<main class="registro-container">
+    <h1>Registro</h1>
+
+    <!-- Selector de tipo -->
+    <form method="get" class="selector-registro">
+        <label>Seleccione tipo de registro:</label>
+        <select name="tipo" onchange="this.form.submit()">
+            <option value="">-- Click 👇 --</option>
+            <option value="estudiantes" <?= $tipo=='estudiantes'?'selected':'' ?>>Estudiantes</option>
+            <option value="profesores" <?= $tipo=='profesores'?'selected':'' ?>>Profesores</option>
+            <option value="cursos" <?= $tipo=='cursos'?'selected':'' ?>>Cursos</option>
+        </select>
+    </form>
+
+    <?php if ($tipo): ?>
+
+    <!-- Formulario agregar / editar -->
+    <form method="post" class="formulario-registro">
+        <input type="hidden" name="tipo" value="<?= $tipo ?>">
+        <?php if ($editarFila) : ?>
+            <input type="hidden" name="id" value="<?= $editarFila['id'] ?>">
+        <?php endif; ?>
+
+        <?php if ($tipo == 'estudiantes') { ?>
+            <h2><?= $editarFila ? 'Editar' : 'Registrar' ?> Estudiante</h2>
+            <label>Nombre:</label>
+            <input type="text" name="nombre" value="<?= $editarFila['nombre'] ?? '' ?>" required>
+            <label>Correo:</label>
+            <input type="email" name="correo" value="<?= $editarFila['correo'] ?? '' ?>" required>
+            <label>Teléfono:</label>
+            <input type="text" name="telefono" value="<?= $editarFila['telefono'] ?? '' ?>" required>
+        <?php } elseif ($tipo == 'profesores') { ?>
+            <h2><?= $editarFila ? 'Editar' : 'Registrar' ?> Profesor</h2>
+            <label>Nombre:</label>
+            <input type="text" name="nombre" value="<?= $editarFila['nombre'] ?? '' ?>" required>
+            <label>Especialidad:</label>
+            <input type="text" name="especialidad" value="<?= $editarFila['especialidad'] ?? '' ?>" required>
+            <label>Correo:</label>
+            <input type="email" name="correo" value="<?= $editarFila['correo'] ?? '' ?>" required>
+        <?php } else { ?>
+            <h2><?= $editarFila ? 'Editar' : 'Registrar' ?> Curso</h2>
+            <label>Nombre:</label>
+            <input type="text" name="nombre" value="<?= $editarFila['nombre'] ?? '' ?>" required>
+            <label>Código:</label>
+            <input type="text" name="codigo" value="<?= $editarFila['codigo'] ?? '' ?>" required>
+            <label>Créditos:</label>
+            <input type="number" name="creditos" value="<?= $editarFila['creditos'] ?? '' ?>" required>
+        <?php } ?>
+
+        <button type="submit"><?= $editarFila ? 'Actualizar' : 'Guardar' ?></button>
+        <?php if ($editarFila): ?>
+            <a href="registro.php?tipo=<?= $tipo ?>" class="btn cancelar">Cancelar</a>
+        <?php endif; ?>
+    </form>
+
+<!-- Tabla de registros estilo alumnos.php -->
+<h3>Lista de <?= ucfirst($tipo) ?></h3>
+
+<form method="get">
+    <input type="hidden" name="tipo" value="<?= $tipo ?>">
+    <table class="tabla-lista">
+        <thead>
+            <tr>
+                <?php if($tipo=='estudiantes'){ ?>
+                    <th>
+                        <span>ID</span>
+                        <a href="?tipo=<?= $tipo ?>&orden=ASC">▲</a>
+                        <a href="?tipo=<?= $tipo ?>&orden=DESC">▼</a>
+                    </th>
+                    <th>
+                        <span>Nombre:</span>
+                        <input type="text" name="nombre" value="<?= htmlspecialchars($_GET['nombre']??'') ?>" placeholder="Buscar..." style="width:120px; margin-left:5px;">
+                    </th>
+                    <th>
+                        <span>Correo:</span>
+                        <input type="text" name="correo" value="<?= htmlspecialchars($_GET['correo']??'') ?>" placeholder="Buscar..." style="width:150px; margin-left:5px;">
+                    </th>
+                    <th>Teléfono <button type="submit" style="margin-left:10px;">Filtrar</button></th>
+                    <th>Edición</th>
+                <?php } elseif($tipo=='profesores'){ ?>
+                    <th>
+                        <span>ID</span>
+                        <a href="?tipo=<?= $tipo ?>&orden=ASC">▲</a>
+                        <a href="?tipo=<?= $tipo ?>&orden=DESC">▼</a>
+                    </th>
+                    <th>
+                        <span>Nombre:</span>
+                        <input type="text" name="nombre" value="<?= htmlspecialchars($_GET['nombre']??'') ?>" placeholder="Buscar..." style="width:120px; margin-left:5px;">
+                    </th>
+                    <th>
+                        <span>Especialidad:</span>
+                        <input type="text" name="especialidad" value="<?= htmlspecialchars($_GET['especialidad']??'') ?>" placeholder="Buscar..." style="width:120px; margin-left:5px;">
+                    </th>
+                    <th>
+                        <span>Correo:</span>
+                        <input type="text" name="correo" value="<?= htmlspecialchars($_GET['correo']??'') ?>" placeholder="Buscar..." style="width:150px; margin-left:5px;">
+                    </th>
+                    <th>Teléfono <button type="submit" style="margin-left:10px;">Filtrar</button></th>
+                    <th>Edición</th>
+                <?php } else { ?>
+                    <th>
+                        <span>ID</span>
+                        <a href="?tipo=<?= $tipo ?>&orden=ASC">▲</a>
+                        <a href="?tipo=<?= $tipo ?>&orden=DESC">▼</a>
+                    </th>
+                    <th>
+                        <span>Curso:</span>
+                        <input type="text" name="nombre" value="<?= htmlspecialchars($_GET['nombre']??'') ?>" placeholder="Buscar..." style="width:150px; margin-left:5px;">
+                    </th>
+                    <th>
+                        <span>Código:</span>
+                        <input type="text" name="codigo" value="<?= htmlspecialchars($_GET['codigo']??'') ?>" placeholder="Buscar..." style="width:100px; margin-left:5px;">
+                    </th>
+                    <th>
+                        <span>Créditos:</span>
+                        <input type="number" name="creditos" value="<?= htmlspecialchars($_GET['creditos']??'') ?>" placeholder="Filtrar" style="width:70px; margin-left:5px;">
+                        <button type="submit" class="btn-filtrar">Filtrar</button>
+                        <th>Edición</th>
+                    </th>
+                <?php } ?>
+            </tr>
+        </thead>
+        <tbody>
+            <?php
+            // Preparar filtros
+            $filtroNombre = '%'.($_GET['nombre']??'').'%';
+            $filtroCorreo = '%'.($_GET['correo']??'').'%';
+            $filtroEspecialidad = '%'.($_GET['especialidad']??'').'%';
+            $filtroCodigo = '%'.($_GET['codigo']??'').'%';
+            $filtroCreditos = $_GET['creditos']??'';
+
+            // Consulta según tipo
+            if($tipo=='estudiantes'){
+                $orden = $_GET['orden'] ?? 'ASC';
+                $stmt = $pdo->prepare("SELECT * FROM estudiantes WHERE nombre LIKE :nombre AND correo LIKE :correo ORDER BY id $orden");
+                $stmt->execute(['nombre'=>$filtroNombre, 'correo'=>$filtroCorreo]);
+            } elseif($tipo=='profesores'){
+                $orden = $_GET['orden'] ?? 'ASC';
+                $stmt = $pdo->prepare("SELECT * FROM profesores WHERE nombre LIKE :nombre AND correo LIKE :correo AND especialidad LIKE :especialidad ORDER BY id $orden");
+                $stmt->execute(['nombre'=>$filtroNombre, 'correo'=>$filtroCorreo, 'especialidad'=>$filtroEspecialidad]);
+            } else {
+                $orden = $_GET['orden'] ?? 'ASC';
+                $stmt = $pdo->prepare("SELECT * FROM cursos WHERE nombre LIKE :nombre AND codigo LIKE :codigo AND (creditos LIKE :creditos OR :creditos='') ORDER BY id $orden");
+                $stmt->execute(['nombre'=>$filtroNombre, 'codigo'=>$filtroCodigo, 'creditos'=>$filtroCreditos]);
+            }
+
+            foreach($stmt as $fila){
+                echo "<tr>";
+                foreach($fila as $col=>$val){
+                    if(!is_int($col)) echo "<td>$val</td>";
+                }
+                echo "<td>
+                        <a href='registro.php?tipo=$tipo&accion=editar&id=".$fila['id']."' class='btn-editar'>✏️</a>
+                        <a href='registro.php?tipo=$tipo&accion=eliminar&id=".$fila['id']."' class='btn-eliminar' onclick='return confirm(\"¿Seguro que deseas eliminar este registro?\");'>🗑️</a>
+                      </td>";
+                echo "</tr>";
+            }
+            ?>
+        </tbody>
+    </table>
+</form>
+    <?php endif; ?>
+</main>
+
+<?php include 'footer.php'; ?>

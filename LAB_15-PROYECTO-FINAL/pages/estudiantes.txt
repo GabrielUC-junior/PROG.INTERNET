@@ -1,0 +1,65 @@
+<?php
+require '../config.php';
+include 'header.php';
+
+// ID
+$orden = isset($_GET['orden']) && $_GET['orden'] == 'DESC' ? 'DESC' : 'ASC';
+
+// Filtro
+$busquedaNombre = isset($_GET['nombre']) ? trim($_GET['nombre']) : '';
+$busquedaCorreo = isset($_GET['correo']) ? trim($_GET['correo']) : '';
+
+// Consulta 
+$sql = "SELECT id, nombre, correo, telefono FROM estudiantes 
+        WHERE nombre LIKE :nombre AND correo LIKE :correo
+        ORDER BY id $orden";
+
+$stmt = $pdo->prepare($sql);
+$stmt->execute([
+    ':nombre' => "%$busquedaNombre%",
+    ':correo' => "%$busquedaCorreo%"
+]);
+$estudiantes = $stmt->fetchAll();
+?>
+
+<main>
+  <h1>Lista de Estudiantes</h1>
+
+  <form method="get" style="margin-bottom:15px;">
+    <input type="hidden" name="orden" value="<?= htmlspecialchars($orden) ?>">
+    <table class="tabla-lista">
+      <thead>
+        <tr>
+          <th>
+            <span>ID</span>
+            <a href="?orden=ASC&nombre=<?= urlencode($busquedaNombre) ?>&correo=<?= urlencode($busquedaCorreo) ?>">▲</a>
+            <a href="?orden=DESC&nombre=<?= urlencode($busquedaNombre) ?>&correo=<?= urlencode($busquedaCorreo) ?>">▼</a>
+          </th>
+          <th style="white-space: nowrap;">
+            <span>Nombre:</span>
+            <input type="text" name="nombre" value="<?= htmlspecialchars($busquedaNombre) ?>" placeholder="Buscar..." style="display:inline-block; margin-left:5px; width:120px;">
+          </th>
+          <th style="white-space: nowrap;">
+            <span>Correo:</span>
+            <input type="text" name="correo" value="<?= htmlspecialchars($busquedaCorreo) ?>" placeholder="Buscar..." style="display:inline-block; margin-left:5px; width:150px;">
+          </th>
+          <th style="text-align:left;">Teléfono<button type="submit" style="margin-left:10px;">Filtrar</button>
+          </th>
+        </tr>
+      </thead>
+      <tbody>
+        <?php foreach ($estudiantes as $estudiante): ?>
+        <tr>
+          <td><?= htmlspecialchars($estudiante['id']) ?></td>
+          <td><?= htmlspecialchars($estudiante['nombre']) ?></td>
+          <td><?= htmlspecialchars($estudiante['correo']) ?></td>
+          <td><?= htmlspecialchars($estudiante['telefono']) ?></td>
+        </tr>
+        <?php endforeach; ?>
+      </tbody>
+    </table>
+  </form>
+</main>
+
+
+<?php include 'footer.php'; ?>

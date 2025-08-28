@@ -1,0 +1,81 @@
+<?php 
+require '../config.php';
+
+$error = '';
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $correo = $_POST['correo'] ?? '';
+    $password = $_POST['password'] ?? '';
+
+    if ($correo && $password) {
+        // Buscar usuario por correo
+        $stmt = $pdo->prepare("SELECT id, correo, password, nombre, rol FROM usuarios WHERE correo = :correo LIMIT 1");
+        $stmt->execute(['correo' => $correo]);
+        $usuario = $stmt->fetch();
+
+        if ($usuario && password_verify($password, $usuario['password'])) {
+            // Crear sesión
+            $_SESSION['usuario'] = [
+                'id' => $usuario['id'],
+                'correo' => $usuario['correo'],
+                'nombre' => $usuario['nombre'],
+                'rol' => $usuario['rol']
+            ];
+
+            header("Location: inicio.php");
+            exit;
+        } else {
+            $error = "Correo o contraseña incorrectos.";
+        }
+    } else {
+        $error = "Por favor complete todos los campos.";
+    }
+}
+?>
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Universidad Central</title>
+    <link rel="stylesheet" href="../css/estilos.css">
+</head>
+<body>
+<main class="login-container">
+    <header>
+        <img src="../images/logo.jpg" alt="Logo UC" class="logo-login" />
+        <h1>Universidad Central</h1>
+        <p>Por favor, ingrese sus credenciales.</p>
+    </header>
+
+    <!-- Mensajes de error PHP -->
+    <div class="error-mensajes" style="color:red; text-align:center; margin-bottom:15px;">
+        <?php if ($error) echo htmlspecialchars($error); ?>
+    </div>
+
+    <form action="login.php" method="post" class="formulario-login">
+        <label>
+            Correo institucional:
+            <input type="email" name="correo" placeholder="ejemplo@uc.ac.cr" required />
+        </label>
+        <label>
+            Contraseña:
+            <input type="password" name="password" placeholder="••••••••" required minlength="6" />
+        </label>
+        <button type="submit">Entrar</button>
+    </form>
+    <!-- Mensaje para nuevos usuarios -->
+    <div class="nuevo-ingreso" style="text-align:center; margin-top:20px;">
+        <span>¿Eres de nuevo ingreso?</span>
+        <a href="registro_usuario.php">
+            <button type="button">Crear cuenta</button>
+        </a>
+    </div>
+</main>
+</body>
+</html>
+
+
+
+

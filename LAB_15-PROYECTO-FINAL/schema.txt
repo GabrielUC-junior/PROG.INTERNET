@@ -1,0 +1,37 @@
+CREATE DATABASE IF NOT EXISTS uc_registros;
+USE uc_registros;
+
+-- Usuarios (para login)
+CREATE TABLE usuarios (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    correo VARCHAR(100) UNIQUE NOT NULL,
+    password VARCHAR(255) NOT NULL,
+    rol ENUM('admin','profesor','estudiante') NOT NULL
+);
+
+-- Estudiantes
+CREATE TABLE estudiantes (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nombre VARCHAR(100) NOT NULL,
+    correo VARCHAR(100) NOT NULL,
+    telefono VARCHAR(20)
+);
+
+-- Profesores
+CREATE TABLE profesores (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nombre VARCHAR(100) NOT NULL,
+    especialidad VARCHAR(100),
+    correo VARCHAR(100) NOT NULL,
+    telefono VARCHAR(20)
+);
+
+--Luego se añadio de forma manual dentro de la tabla PROFESORES el varchar dee telefono.
+
+-- Cursos
+CREATE TABLE cursos (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nombre VARCHAR(100) NOT NULL,
+    codigo VARCHAR(20) NOT NULL,
+    creditos INT NOT NULL
+);
